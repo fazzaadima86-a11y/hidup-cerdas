@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hidup Cerdas — Panduan Praktis Buat Kamu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0e0f13;
+      --surface: #16181f;
+      --card: #1c1f2a;
+      --border: #2a2d3a;
+      --accent: #f0c040;
+      --accent2: #4fc3f7;
+      --accent3: #a78bfa;
+      --text: #e8eaf0;
+      --muted: #7b7f94;
+      --success: #4ade80;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ---- NOISE OVERLAY ---- */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    /* ---- NAV ---- */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 5%;
+      backdrop-filter: blur(20px);
+      background: rgba(14,15,19,0.8);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--accent); }
+
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ---- HERO ---- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 5% 80px;
+      position: relative;
+    }
+
+    .hero-bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+    }
+    .c1 { width: 500px; height: 500px; background: rgba(240,192,64,0.08); top: 10%; left: -10%; }
+    .c2 { width: 400px; height: 400px; background: rgba(79,195,247,0.07); bottom: 5%; right: -5%; }
+    .c3 { width: 300px; height: 300px; background: rgba(167,139,250,0.07); top: 40%; left: 40%; }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(240,192,64,0.12);
+      color: var(--accent);
+      border: 1px solid rgba(240,192,64,0.3);
+      border-radius: 100px;
+      padding: 6px 18px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.4rem, 7vw, 5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -2px;
+      animation: fadeUp 0.9s ease 0.1s both;
+      max-width: 800px;
+    }
+    h1 em {
+      font-style: normal;
+      color: var(--accent);
+      position: relative;
+    }
+    h1 em::after {
+      content: '';
+      position: absolute;
+      bottom: 2px; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      opacity: 0.4;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin: 24px auto 40px;
+      animation: fadeUp 1s ease 0.2s both;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 1s ease 0.3s both;
+    }
+
+    .btn {
+      padding: 13px 28px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all .2s;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0e0f13;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(240,192,64,0.3); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ---- TICKER ---- */
+    .ticker {
+      overflow: hidden;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .ticker-track {
+      display: flex;
+      gap: 60px;
+      white-space: nowrap;
+      animation: ticker 30s linear infinite;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .ticker-track span { color: var(--accent); margin-right: 10px; }
+
+    /* ---- SECTIONS ---- */
+    section { padding: 100px 5%; max-width: 1200px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .section-desc { color: var(--muted); max-width: 520px; font-size: 1rem; margin-bottom: 56px; }
+
+    /* ---- HABIT TRACKER ---- */
+    .habit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .habit-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: all .25s;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .habit-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .habit-card.done { border-color: var(--success); background: rgba(74,222,128,0.04); }
+    .habit-card.done .habit-icon { filter: none; }
+
+    .habit-icon { font-size: 2rem; margin-bottom: 12px; display: block; }
+    .habit-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+    .habit-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.5; margin-bottom: 16px; }
+    .habit-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .check-box {
+      width: 20px; height: 20px;
+      border-radius: 6px;
+      border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      transition: all .2s;
+    }
+    .habit-card.done .check-box {
+      background: var(--success);
+      border-color: var(--success);
+    }
+    .streak-bar {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--border);
+    }
+    .streak-fill {
+      height: 100%;
+      background: var(--success);
+      border-radius: 3px;
+      transition: width 0.5s ease;
+    }
+
+    .streak-counter {
+      text-align: center;
+      margin-top: 40px;
+      padding: 28px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    .streak-counter .big { font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800; color: var(--accent); }
+    .streak-counter p { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+
+    /* ---- TIPS ---- */
+    .tips-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    @media(max-width: 700px) {
+      .tips-wrap { grid-template-columns: 1fr; }
+      nav .nav-links { display: none; }
+    }
+
+    .tip-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      position: relative;
+      transition: border-color .2s;
+    }
+    .tip-card:hover { border-color: var(--accent2); }
+    .tip-card.featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media(max-width: 700px) {
+      .tip-card.featured { grid-template-columns: 1fr; }
+    }
+
+    .tip-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--accent2);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .tip-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+    .tip-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+    .tip-visual {
+      background: linear-gradient(135deg, rgba(79,195,247,0.08), rgba(167,139,250,0.08));
+      border: 1px solid rgba(79,195,247,0.15);
+      border-radius: 12px;
+      padding: 28px;
+      text-align: center;
+    }
+    .tip-visual .big-emoji { font-size: 4rem; display: block; margin-bottom: 8px; }
+    .tip-visual .label { font-size: 0.8rem; color: var(--accent2); font-weight: 600; }
+
+    /* ---- TIMER ---- */
+    .timer-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    @media(max-width: 700px) { .timer-wrap { grid-template-columns: 1fr; } }
+
+    .timer-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px 32px;
+      text-align: center;
+    }
+
+    .timer-display {
+      font-family: 'Syne', sans-serif;
+      font-size: 4.5rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -3px;
+      line-height: 1;
+      margin: 24px 0;
+      transition: color .3s;
+    }
+    .timer-display.break-mode { color: var(--accent2); }
+
+    .timer-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .timer-mode {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+    .mode-btn {
+      padding: 7px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .mode-btn.active { background: var(--accent); color: #0e0f13; border-color: var(--accent); }
+
+    .timer-progress {
+      height: 4px;
+      background: var(--border);
+      border-radius: 4px;
+      margin: 20px 0;
+      overflow: hidden;
+    }
+    .timer-progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 4px;
+      transition: width 1s linear, background .3s;
+    }
+
+    .timer-btns { display: flex; gap: 10px; justify-content: center; margin-top: 20px; }
+    .timer-btns button {
+      padding: 11px 24px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    #startBtn { background: var(--accent); color: #0e0f13; }
+    #startBtn:hover { opacity: 0.85; }
+    #resetBtn { background: var(--border); color: var(--muted); }
+    #resetBtn:hover { background: var(--surface); color: var(--text); }
+
+    .session-count {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .session-dots { display: flex; gap: 6px; justify-content: center; margin-top: 10px; }
+    .dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: background .3s;
+    }
+    .dot.filled { background: var(--accent); }
+
+    .focus-tips-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .focus-tip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .focus-tip-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .focus-tip h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .focus-tip p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+    /* ---- QUOTE ---- */
+    .quote-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 5%;
+      text-align: center;
+    }
+    .quote-wrap { max-width: 700px; margin: 0 auto; }
+
+    #quoteText {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 16px;
+      transition: opacity .4s;
+    }
+    #quoteAuthor { color: var(--accent); font-size: 0.9rem; font-weight: 600; margin-bottom: 32px; }
+
+    #quoteBtn {
+      padding: 12px 28px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    #quoteBtn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ---- FOOTER ---- */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 5%;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    /* ---- ANIMATIONS ---- */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Hidup<span>Cerdas</span></div>
+  <ul class="nav-links">
+    <li><a href="#kebiasaan">Kebiasaan</a></li>
+    <li><a href="#tips">Tips</a></li>
+    <li><a href="#fokus">Timer Fokus</a></li>
+    <li><a href="#inspirasi">Inspirasi</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-circle c1"></div>
+  <div class="hero-bg-circle c2"></div>
+  <div class="hero-bg-circle c3"></div>
+  <div class="hero-tag">✦ Panduan Praktis Kehidupan</div>
+  <h1>Hidup lebih baik, <em>mulai hari ini</em></h1>
+  <p class="hero-sub">Bukan soal jadi sempurna. Ini soal kebiasaan kecil yang konsisten — yang akhirnya bikin hidupmu beda secara signifikan.</p>
+  <div class="hero-btns">
+    <a href="#kebiasaan" class="btn btn-primary">Mulai Sekarang</a>
+    <a href="#tips" class="btn btn-ghost">Lihat Tips →</a>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track" id="ticker">
+    <span>✦</span> Tidur cukup itu bukan mewah, itu kebutuhan &nbsp;&nbsp;
+    <span>✦</span> 8 gelas air sehari &nbsp;&nbsp;
+    <span>✦</span> Gerak 30 menit, otak lebih tajam &nbsp;&nbsp;
+    <span>✦</span> Kurangi doom scrolling, tambah baca buku &nbsp;&nbsp;
+    <span>✦</span> Satu kebiasaan baik = aset seumur hidup &nbsp;&nbsp;
+    <span>✦</span> Jangan banding-bandingin dirimu sama orang lain &nbsp;&nbsp;
+    <span>✦</span> Minta tolong itu bukan kelemahan &nbsp;&nbsp;
+    <span>✦</span> Tidur cukup itu bukan mewah, itu kebutuhan &nbsp;&nbsp;
+    <span>✦</span> 8 gelas air sehari &nbsp;&nbsp;
+    <span>✦</span> Gerak 30 menit, otak lebih tajam &nbsp;&nbsp;
+    <span>✦</span> Kurangi doom scrolling, tambah baca buku &nbsp;&nbsp;
+    <span>✦</span> Satu kebiasaan baik = aset seumur hidup &nbsp;&nbsp;
+    <span>✦</span> Jangan banding-bandingin dirimu sama orang lain &nbsp;&nbsp;
+    <span>✦</span> Minta tolong itu bukan kelemahan &nbsp;&nbsp;
+  </div>
+</div>
+
+<!-- KEBIASAAN -->
+<section id="kebiasaan" style="max-width:1200px;margin:0 auto;">
+  <div class="reveal">
+    <p class="section-label">✦ Tracker Harian</p>
+    <h2>Checklist kebiasaan hari ini</h2>
+    <p class="section-desc">Klik tiap kartu saat kamu sudah selesai. Progres kamu tersimpan selama sesi ini.</p>
+  </div>
+  <div class="habit-grid reveal" id="habitGrid"></div>
+  <div class="streak-counter reveal" id="streakCounter">
+    <div class="big" id="doneCount">0/7</div>
+    <p id="streakMsg">Yuk mulai hari ini dengan satu kebiasaan dulu.</p>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section id="tips" style="max-width:1200px;margin:0 auto;">
+  <div class="reveal">
+    <p class="section-label">✦ Tips Praktis</p>
+    <h2>Yang benar-benar berguna</h2>
+    <p class="section-desc">Bukan motivasi kosong. Ini hal-hal yang punya bukti dan masuk akal untuk diterapkan.</p>
+  </div>
+  <div class="tips-wrap reveal">
+
+    <div class="tip-card featured">
+      <div>
+        <p class="tip-num">Tip Utama</p>
+        <h3>Aturan 2 Menit — Kalau bisa selesai dalam 2 menit, langsung kerjain sekarang</h3>
+        <p>Otak kita sering menunda hal kecil karena kita memperlakukan semua tugas sama. Padahal, balas pesan itu 30 detik. Cuci piring itu 3 menit. Kalau kamu tunda, justru lebih banyak energi mental yang terbuang buat mikirin "nanti ngerjainnya".</p>
+      </div>
+      <div class="tip-visual">
+        <span class="big-emoji">⏱️</span>
+        <div class="label">Aturan David Allen</div>
+        <p style="font-size:0.82rem;color:var(--muted);margin-top:8px;">Dari buku Getting Things Done — terbukti mengurangi backlog mental.</p>
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <p class="tip-num">Tip #2</p>
+      <h3>Tidur pada jam yang sama setiap hari</h3>
+      <p>Ritme sirkadian kamu itu seperti alarm biologis. Kalau dijaga, kamu bangun lebih segar meski jam tidurnya sama. Tidak perlu 8 jam kalau kualitasnya buruk.</p>
+    </div>
+
+    <div class="tip-card">
+      <p class="tip-num">Tip #3</p>
+      <h3>Batasi keputusan kecil di pagi hari</h3>
+      <p>Setiap keputusan — mau pakai baju apa, mau sarapan apa — menguras energi mental. Siapkan malam sebelumnya biar pagi lebih bertenaga buat hal yang penting.</p>
+    </div>
+
+    <div class="tip-card">
+      <p class="tip-num">Tip #4</p>
+      <h3>Jalan kaki 10 menit setelah makan</h3>
+      <p>Studi dari Stanford menunjukkan jalan kaki setelah makan membantu gula darah lebih stabil dan memperbaiki mood. Murah, mudah, efektif.</p>
+    </div>
+
+    <div class="tip-card">
+      <p class="tip-num">Tip #5</p>
+      <h3>Kurangi notifikasi, bukan produktivitas</h3>
+      <p>Setiap kali HP kamu bunyi, fokusmu pecah dan butuh rata-rata 23 menit untuk balik ke konsentrasi penuh. Matikan notif yang tidak penting.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- TIMER FOKUS -->
+<section id="fokus" style="max-width:1200px;margin:0 auto;">
+  <div class="reveal">
+    <p class="section-label">✦ Teknik Pomodoro</p>
+    <h2>Timer fokus bawaan</h2>
+    <p class="section-desc">Kerja 25 menit penuh, istirahat 5 menit. Ulangi. Ini cara termudah buat masuk ke "deep work".</p>
+  </div>
+  <div class="timer-wrap reveal">
+    <div class="timer-box">
+      <p class="timer-label" id="timerLabel">Sesi Fokus</p>
+      <div class="timer-mode">
+        <button class="mode-btn active" onclick="setMode('focus')">Fokus 25m</button>
+        <button class="mode-btn" onclick="setMode('short')">Istirahat 5m</button>
+        <button class="mode-btn" onclick="setMode('long')">Panjang 15m</butto
